@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elegancia Urbana - Moda Atemporal. Portafolio fotográfico de moda minimalista y elegante">
+    <title>Elegancia Urbana | Moda Atemporal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET Y VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Paleta de Colores */
+            --negro-profundo: #0d0d0d;
+            --dorado-champagne: #d4af37;
+            --gris-grafito: #2a2a2a;
+            --beige-arena: #e8dcc4;
+            --blanco-marfil: #f8f6f2;
+            --gris-plata: #b8b8b8;
+            
+            /* Tipografía */
+            --font-titulo: 'Cormorant Garamond', serif;
+            --font-subtitulo: 'Montserrat', sans-serif;
+            --font-texto: 'Lato', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-texto);
+            background-color: var(--negro-profundo);
+            color: var(--blanco-marfil);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER FIJO ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(212, 175, 55, 0.1);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+        }
+
+        .logo {
+            font-family: var(--font-titulo);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--dorado-champagne);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: var(--blanco-marfil);
+            text-decoration: none;
+            font-family: var(--font-subtitulo);
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .logo-img {
+    height: 50px;
+    width: auto;
+    transition: all 0.3s ease;
+}
+
+.logo-img:hover {
+    filter: brightness(1.2);
+}
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--dorado-champagne);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--dorado-champagne);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 2px;
+            background: var(--dorado-champagne);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        #inicio {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--negro-profundo) 0%, var(--gris-grafito) 100%);
+        }
+
+        .hero-content {
+            z-index: 10;
+            max-width: 900px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-titulo);
+            font-size: 5.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dorado-champagne);
+            letter-spacing: 5px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-subtitulo);
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: var(--gris-plata);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-divider {
+            width: 100px;
+            height: 2px;
+            background: var(--dorado-champagne);
+            margin: 2rem auto;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .hero-description {
+            font-family: var(--font-texto);
+            font-size: 1.1rem;
+            color: var(--beige-arena);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background: var(--dorado-champagne);
+            color: var(--negro-profundo);
+            text-decoration: none;
+            font-family: var(--font-subtitulo);
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 0;
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease 0.5s backwards;
+            border: 2px solid var(--dorado-champagne);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--dorado-champagne);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ===== SECCIÓN GALERÍA ===== */
+        #galeria {
+            padding: 8rem 3rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            background-color: var(--negro-profundo);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-titulo);
+            font-size: 4rem;
+            font-weight: 600;
+            color: var(--dorado-champagne);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 2px;
+            background: var(--dorado-champagne);
+            margin: 1.5rem auto;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-subtitulo);
+            font-size: 1rem;
+            color: var(--gris-plata);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--dorado-champagne);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(212, 175, 55, 0.92);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 2rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-family: var(--font-titulo);
+            font-size: 1.8rem;
+            color: var(--negro-profundo);
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .gallery-overlay p {
+            font-family: var(--font-texto);
+            font-size: 1rem;
+            color: var(--gris-grafito);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* ===== SECCIÓN SOBRE MÍ ===== */
+        #sobre-mi {
+            padding: 8rem 3rem;
+            background: var(--gris-grafito);
+            position: relative;
+        }
+
+        #sobre-mi::before,
+        #sobre-mi::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: var(--dorado-champagne);
+        }
+
+        #sobre-mi::before {
+            top: 3rem;
+        }
+
+        #sobre-mi::after {
+            bottom: 3rem;
+        }
+
+        .about-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-container h2 {
+            font-family: var(--font-titulo);
+            font-size: 4rem;
+            color: var(--dorado-champagne);
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+        }
+
+        .about-container p {
+            font-family: var(--font-texto);
+            font-size: 1.2rem;
+            color: var(--beige-arena);
+            line-height: 2;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* ===== SECCIÓN CONTACTO ===== */
+        #contacto {
+            padding: 8rem 3rem;
+            background: var(--negro-profundo);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 4rem auto 0;
+        }
+
+        .contact-card {
+            background: var(--gris-grafito);
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--dorado-champagne);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            color: var(--dorado-champagne);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card h3 {
+            font-family: var(--font-subtitulo);
+            font-size: 1.2rem;
+            color: var(--dorado-champagne);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .contact-card a,
+        .contact-card span {
+            font-family: var(--font-texto);
+            color: var(--beige-arena);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--dorado-champagne);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--negro-profundo);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-logo {
+            font-family: var(--font-titulo);
+            font-size: 1.5rem;
+            color: var(--dorado-champagne);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            font-family: var(--font-texto);
+            color: var(--gris-plata);
+            font-size: 0.95rem;
+            margin: 0.5rem 0;
+        }
+
+        /* ===== BOTÓN WHATSAPP FLOTANTE ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--dorado-champagne);
+            color: var(--negro-profundo);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2rem;
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+            z-index: 999;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 8px 35px rgba(212, 175, 55, 0.7);
+            background: var(--beige-arena);
+        }
+
+        /* ===== ANIMACIONES ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+            }
+            50% {
+                box-shadow: 0 6px 35px rgba(212, 175, 55, 0.8);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(13, 13, 13, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: all 0.4s ease;
+                border-bottom: 2px solid var(--dorado-champagne);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            nav {
+                padding: 0 2rem;
+            }
+
+            #galeria,
+            #sobre-mi,
+            #contacto {
+                padding: 5rem 2rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1199px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER FIJO -->
+    <header id="header">
+        <nav>
+            <a href="#inicio" class="logo">
+    <img src="diseño de pagina sabado.png" alt="Elegancia Urbana" class="logo-img">
+</a>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#sobre-mi">Sobre Mí</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio">
+        <div class="hero-content">
+            <h1>ELEGANCIA URBANA</h1>
+            <p class="hero-subtitle">Moda Atemporal</p>
+            <div class="hero-divider"></div>
+            <p class="hero-description">
+                Descubre la esencia de la elegancia contemporánea.<br>
+                Donde el estilo clásico se encuentra con la modernidad.
+            </p>
+            <a href="#galeria" class="cta-button">Explorar Colección</a>
+        </div>
+    </section>
+
+    <!-- GALERÍA FOTOGRÁFICA -->
+    <section id="galeria">
+        <div class="section-header">
+            <h2 class="section-title">Nuestra Colección</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Estilo que trasciende el tiempo</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Imagen 1 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&h=800&fit=crop" alt="Colección Primavera">
+                <div class="gallery-overlay">
+                    <h3>Elegancia Clásica</h3>
+                    <p>Sofisticación atemporal</p>
+                </div>
+            </div>
+
+            <!-- Imagen 2 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=800&fit=crop" alt="Estilo Urbano">
+                <div class="gallery-overlay">
+                    <h3>Urbano Refinado</h3>
+                    <p>Modernidad con carácter</p>
+                </div>
+            </div>
+
+            <!-- Imagen 3 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&h=800&fit=crop" alt="Minimalismo">
+                <div class="gallery-overlay">
+                    <h3>Minimalismo Puro</h3>
+                    <p>Menos es más</p>
+                </div>
+            </div>
+
+            <!-- Imagen 4 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&h=800&fit=crop" alt="Alta Costura">
+                <div class="gallery-overlay">
+                    <h3>Alta Costura</h3>
+                    <p>Exclusividad en cada detalle</p>
+                </div>
+            </div>
+
+            <!-- Imagen 5 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=800&h=800&fit=crop" alt="Esencia Femenina">
+                <div class="gallery-overlay">
+                    <h3>Esencia Femenina</h3>
+                    <p>Poder y delicadeza</p>
+                </div>
+            </div>
+
+            <!-- Imagen 6 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&h=800&fit=crop" alt="Estilo Contemporáneo">
+                <div class="gallery-overlay">
+                    <h3>Contemporáneo</h3>
+                    <p>Tendencias que perduran</p>
+                </div>
+            </div>
+
+            <!-- Imagen 7 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800&h=800&fit=crop" alt="Línea Premium">
+                <div class="gallery-overlay">
+                    <h3>Línea Premium</h3>
+                    <p>Lujo accesible</p>
+                </div>
+            </div>
+
+            <!-- Imagen 8 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?w=800&h=800&fit=crop" alt="Detalles Únicos">
+                <div class="gallery-overlay">
+                    <h3>Detalles Únicos</h3>
+                    <p>Artesanía excepcional</p>
+                </div>
+            </div>
+
+            <!-- Imagen 9 -->
+            <div class="gallery-item">
+                <img src="https://hips.hearstapps.com/hmg-prod/images/tiffany-hsu-wears-a-black-blazer-jacket-a-black-with-news-photo-1663594409.jpg" alt="Estilo Nocturno">
+                <div class="gallery-overlay">
+                    <h3>Estilo Nocturno</h3>
+                    <p>Glamour después del ocaso</p>
+                </div>
+            </div>
+
+            <!-- Imagen 10 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?w=800&h=800&fit=crop" alt="Casual Elegante">
+                <div class="gallery-overlay">
+                    <h3>Casual Elegante</h3>
+                    <p>Confort con estilo</p>
+                </div>
+            </div>
+
+            <!-- Imagen 11 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1467632499275-7a693a761056?w=800&h=800&fit=crop" alt="Accesorios">
+                <div class="gallery-overlay">
+                    <h3>Accesorios</h3>
+                    <p>El toque final perfecto</p>
+                </div>
+            </div>
+
+            <!-- Imagen 12 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=800&h=800&fit=crop" alt="Esencia Urbana">
+                <div class="gallery-overlay">
+                    <h3>Esencia Urbana</h3>
+                    <p>Ciudad y sofisticación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SOBRE MÍ -->
+    <section id="sobre-mi">
+        <div class="about-container">
+            <h2>Nuestra Filosofía</h2>
+            <p>
+                En Elegancia Urbana creemos que la moda es más que ropa: es una forma de expresión, una declaración de personalidad y un reflejo de confianza interior.
+            </p>
+            <p>
+                Nuestra colección está diseñada para la mujer y el hombre modernos que valoran la calidad, el diseño atemporal y la versatilidad. Cada pieza es seleccionada cuidadosamente para garantizar que trascienda las tendencias pasajeras.
+            </p>
+            <p>
+                Fusionamos la elegancia clásica con toques contemporáneos, creando un estilo único que se adapta a cualquier ocasión: desde el dinamismo urbano hasta los momentos más especiales.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto">
+        <div class="section-header">
+            <h2 class="section-title">Contacto</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Estamos aquí para ti</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <a href="mailto:contacto@eleganciaurbana.com">andercupitra08@gmail.com</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <h3>Teléfono</h3>
+                <a href="tel:+573001234567">+57 318 2347566</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Ubicación</h3>
+                <span>Colombia</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">ELEGANCIA URBANA</div>
+        <p>Moda Atemporal &copy; 2025</p>
+        <p>Donde el estilo clásico encuentra la modernidad</p>
+    </footer>
+
+    <!-- BOTÓN WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/573182347566?text=Hola,%20me%20interesa%20tu%20trabajo%20de%20astrofotografía" 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp">
+        <svg width="35" height="35" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
